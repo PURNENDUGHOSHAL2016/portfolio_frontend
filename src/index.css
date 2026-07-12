@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 14px;
+    --radius-2xl: 16px;
+    --radius-3xl: 20px;
+    --radius-4xl: 24px;
+}
+
+/* =============================================
+   DEEP VIOLET THEME (NO Transparency, NO Blur)
+   ============================================= */
+:root {
+    /* Default variables (Dark Theme values) */
+    --background: oklch(0.12 0.02 270); /* #0C0C1E - Page background */
+    --foreground: oklch(0.96 0.01 270); /* #F1F0FF - Text primary */
+    
+    --card: oklch(0.15 0.03 270); /* #12122A - Card background */
+    --card-foreground: oklch(0.96 0.01 270); /* #F1F0FF */
+    
+    --popover: oklch(0.15 0.03 270);
+    --popover-foreground: oklch(0.96 0.01 270);
+
+    /* Violet primary #7C3AED */
+    --primary: oklch(0.51 0.25 290); 
+    --primary-foreground: oklch(1 0 0); /* #FFFFFF */
+
+    /* Accent hover #A78BFA */
+    --secondary: oklch(0.72 0.16 280);
+    --secondary-foreground: oklch(0.12 0.02 270);
+    
+    --muted: oklch(0.11 0.02 270); /* #0A0A18 - Alternate background & Code background */
+    --muted-foreground: oklch(0.70 0.02 270); /* #A09BB8 - Text secondary */
+    
+    --accent: oklch(0.72 0.16 280); /* #A78BFA */
+    --accent-foreground: oklch(0.12 0.02 270);
+    
+    --destructive: oklch(0.55 0.22 25); /* #EF4444 */
+    
+    --border: oklch(0.20 0.03 270); /* #1E1E40 - Card border & Dividers */
+    --input: oklch(0.20 0.03 270);
+    --ring: oklch(0.51 0.25 290);
+
+    /* Charts */
+    --chart-1: oklch(0.51 0.25 290);
+    --chart-2: oklch(0.72 0.16 280);
+    --chart-3: oklch(0.82 0.12 280);
+    --chart-4: oklch(0.40 0.20 290);
+    --chart-5: oklch(0.60 0.18 290);
+
+    --radius: 12px;
+
+    /* Sidebar */
+    --sidebar: oklch(0.10 0.02 270); /* #08081A - Navbar background */
+    --sidebar-foreground: oklch(0.96 0.01 270);
+    --sidebar-primary: oklch(0.51 0.25 290);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.15 0.03 270);
+    --sidebar-accent-foreground: oklch(0.96 0.01 270);
+    --sidebar-border: oklch(0.20 0.03 270);
+    --sidebar-ring: oklch(0.51 0.25 290);
+}
+
+.dark {
+    /* Explicit dark class mirrors :root values */
+    --background: oklch(0.12 0.02 270);
+    --foreground: oklch(0.96 0.01 270);
+    --card: oklch(0.15 0.03 270);
+    --card-foreground: oklch(0.96 0.01 270);
+    --popover: oklch(0.15 0.03 270);
+    --popover-foreground: oklch(0.96 0.01 270);
+    --primary: oklch(0.51 0.25 290); 
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.72 0.16 280);
+    --secondary-foreground: oklch(0.12 0.02 270);
+    --muted: oklch(0.11 0.02 270);
+    --muted-foreground: oklch(0.70 0.02 270);
+    --accent: oklch(0.72 0.16 280);
+    --accent-foreground: oklch(0.12 0.02 270);
+    --destructive: oklch(0.55 0.22 25);
+    --border: oklch(0.20 0.03 270);
+    --input: oklch(0.20 0.03 270);
+    --ring: oklch(0.51 0.25 290);
+    --sidebar: oklch(0.10 0.02 270);
+    --sidebar-foreground: oklch(0.96 0.01 270);
+    --sidebar-primary: oklch(0.51 0.25 290);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.15 0.03 270);
+    --sidebar-accent-foreground: oklch(0.96 0.01 270);
+    --sidebar-border: oklch(0.20 0.03 270);
+    --sidebar-ring: oklch(0.51 0.25 290);
+}
+
+.light {
+    /* Light Mode Variables overrides */
+    --background: oklch(0.98 0.01 270);
+    --foreground: oklch(0.15 0.03 270);
+    
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.15 0.03 270);
+    
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.15 0.03 270);
+    
+    --primary: oklch(0.51 0.25 290); 
+    --primary-foreground: oklch(1 0 0);
+    
+    --secondary: oklch(0.94 0.02 270);
+    --secondary-foreground: oklch(0.15 0.03 270);
+    
+    --muted: oklch(0.95 0.02 270);
+    --muted-foreground: oklch(0.30 0.02 270);
+    
+    --accent: oklch(0.92 0.03 270);
+    --accent-foreground: oklch(0.15 0.03 270);
+    
+    --destructive: oklch(0.55 0.22 25);
+    
+    --border: oklch(0.88 0.02 270);
+    --input: oklch(0.88 0.02 270);
+    --ring: oklch(0.51 0.25 290);
+    
+    --sidebar: oklch(0.96 0.01 270);
+    --sidebar-foreground: oklch(0.15 0.03 270);
+    --sidebar-primary: oklch(0.51 0.25 290);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.92 0.03 270);
+    --sidebar-accent-foreground: oklch(0.15 0.03 270);
+    --sidebar-border: oklch(0.88 0.02 270);
+    --sidebar-ring: oklch(0.51 0.25 290);
+}
+
+/* =============================================
+   BASE LAYER
+   ============================================= */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Custom selection colors */
+  ::selection {
+    background-color: oklch(0.51 0.25 290 / 30%);
+    color: inherit;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 999px;
+    border: 2px solid var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary);
+  }
+}
+
+/* =============================================
+   ANIMATION & UTILITIES
+   ============================================= */
+@layer utilities {
+  /* Hero Gradient text */
+  .text-gradient-hero {
+    background: linear-gradient(135deg, #7C3AED, #A78BFA, #6366F1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Pure solid card (NO blur, NO glassmorphism, NO transparency) */
+  .glass-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  /* Alternate section background helper */
+  .bg-alternate {
+    background-color: var(--muted);
+  }
+
+  /* Glow effects using solid colors */
+  .glow-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glow-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+    border-color: var(--primary);
+  }
+
+  .glow-btn {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .glow-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+  }
+
+  /* Floating animation */
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float-slow 6s ease-in-out infinite;
+    animation-delay: 3s;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-8px) rotate(1deg); }
+}
